@@ -1,0 +1,57 @@
+// As-Saaliyah backend schema — Neon serverless Postgres via Prisma.
+//
+// Preset activities live in code (src/domain/daily-activities/presets.ts) and
+// are NOT stored here. Only user-owned data is persisted: custom activities
+// and per-day completions. The Flutter app reads/writes these over the API.
+//
+// Rich domain shapes (LocalizedText, recurrence/anchor/target discriminated
+// unions) are stored as Json so the exact same structure round-trips to the
+// web UI and the Flutter app without lossy column mapping.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Neon pooled connection string (use the "-pooler" host for the app).
+  url = env("DATABASE_URL")
+  // Direct (non-pooled) connection for migrations / prisma db push.
+  directUrl = env("DIRECT_URL")
+}
+
+model CustomActivity {
+  id          String  @id @default(cuid())
+  userId      String
+  slug        String
+  category    String
+  title       Json // LocalizedText { bn, en, ar }
+  description Json? // LocalizedText | null
+  recurrence  Json // Recurrence union
+  anchor      Json // ActivityAnchor union
+  target      Json // ActivityTarget union
+
+  reminderOffsetMinutes Int?
+  enabled               Boolean @default(true)
+  sortHint              Int     @default(10000)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, slug])
+  @@index([userId])
+}
+
+model Completion {
+  id         String @id @default(cuid())
+  userId     String
+  activityId String // preset slug OR custom activity id
+  date       String // YYYY-MM-DD, location-local
+  status     String // pending | done | skipped
+  progress   Int    @default(0)
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, activityId, date])
+  @@index([userId, date])
+}

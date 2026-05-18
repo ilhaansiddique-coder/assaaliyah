@@ -1,0 +1,26 @@
+name: assaaliyah
+description: "As-Saaliyah — cross-platform Islamic companion app (Quran, Hadith, Hifz, Salah/Siam timing, AI-guided learning). Clean architecture per the `archit` convention."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  dio: ^5.9.2
+  equatable: ^2.0.8
+  flutter:
+    sdk: flutter
+  get_it: ^9.2.1
+  go_router: ^17.2.3
+  intl: ^0.20.2
+  provider: ^6.1.5+1
+  shared_preferences: ^2.5.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,17 @@
+# Root-level ignores only. Each project (app/, website/) has its own
+# .gitignore for build artefacts and dependencies.
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Secrets (never commit; see website/.env.example)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
